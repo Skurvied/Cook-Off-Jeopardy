@@ -7,13 +7,13 @@
   "categories": [
     {
       "id": "cat_susceptibility",
-      "title": "Perceived Susceptibility",
+      "title": "Risk Radar",
       "clues": [
         {
           "id": "sus_100",
           "points": 100,
           "type": "mc",
-          "prompt": "Relying on takeout 6–7 nights a week increases this risk for excess sodium and added sugar intake.",
+          "prompt": "Relying on takeout 6\u20137 nights a week increases this risk for excess sodium and added sugar intake.",
           "answer": "What is the risk of diet-related health problems?",
           "options": [
             "Risk of saving too much money",
@@ -98,7 +98,7 @@
     },
     {
       "id": "cat_severity",
-      "title": "Perceived Severity",
+      "title": "Big Deal or No Biggie?",
       "clues": [
         {
           "id": "sev_100",
@@ -123,7 +123,12 @@
           "type": "mc",
           "prompt": "Undercooking chicken can result in which serious outcome?",
           "answer": "What is a Salmonella infection?",
-          "options": ["Caramelization", "Salmonella infection", "Better texture", "Longer shelf life"],
+          "options": [
+            "Caramelization",
+            "Salmonella infection",
+            "Better texture",
+            "Longer shelf life"
+          ],
           "correctOptionIndex": 1,
           "construct": "Perceived Severity",
           "rationale": "Ties improper technique to severe illness.",
@@ -184,7 +189,7 @@
     },
     {
       "id": "cat_benefits",
-      "title": "Perceived Benefits",
+      "title": "Perks of the Pan",
       "clues": [
         {
           "id": "ben_100",
@@ -275,7 +280,7 @@
     },
     {
       "id": "cat_barriers",
-      "title": "Perceived Barriers",
+      "title": "Kitchen Roadblocks",
       "clues": [
         {
           "id": "bar_100",
@@ -366,20 +371,15 @@
     },
     {
       "id": "cat_skills",
-      "title": "Cooking Skills 101",
+      "title": "Chef\u2019s Starter Pack",
       "clues": [
         {
           "id": "skill_100",
           "points": 100,
           "type": "mc",
-          "prompt": "This moist-heat method cooks food in vigorously bubbling water at about 212°F.",
+          "prompt": "This moist-heat method cooks food in vigorously bubbling water at about 212\u00b0F.",
           "answer": "What is boiling?",
-          "options": [
-            "Grilling",
-            "Boiling",
-            "Roasting",
-            "Sautéing"
-          ],
+          "options": ["Grilling", "Boiling", "Roasting", "Saut\u00e9ing"],
           "correctOptionIndex": 1,
           "rationale": "Terminology baseline.",
           "resourceIds": ["r_myplate_quicktips"]
@@ -389,8 +389,8 @@
           "points": 200,
           "type": "mc",
           "prompt": "Safe fridge storage for cooked leftovers is typically:",
-          "answer": "What is 3–4 days?",
-          "options": ["1 day", "2 days", "3–4 days", "2 weeks"],
+          "answer": "What is 3\u20134 days?",
+          "options": ["1 day", "2 days", "3\u20134 days", "2 weeks"],
           "correctOptionIndex": 2,
           "rationale": "Reinforces core food-safety timelines.",
           "resourceIds": ["r_usda_leftovers"]
@@ -432,10 +432,10 @@
           "points": 500,
           "type": "mc",
           "prompt": "Stovetop chili template: what are the four basic stages in order?",
-          "answer": "What are sauté aromatics, brown protein, add liquids + spices, simmer to thicken?",
+          "answer": "What are saut\u00e9 aromatics, brown protein, add liquids + spices, simmer to thicken?",
           "options": [
             "Boil everything together immediately",
-            "Sauté aromatics, brown protein, add liquids + spices, simmer to thicken",
+            "Saut\u00e9 aromatics, brown protein, add liquids + spices, simmer to thicken",
             "Add spices first, then hope for the best",
             "Microwave all ingredients at once"
           ],
@@ -451,7 +451,11 @@
     "answer": "What is meal-prep Sunday with a grocery list cue, 20-minute recipes, and a knife-skill micro-practice?",
     "construct": "Mixed",
     "rationale": "Integrates barriers, cues, and self-efficacy into a concrete plan.",
-    "resourceIds": ["r_budget_bytes_mealprep", "r_myplate_quicktips", "r_seriouseats_knife"]
+    "resourceIds": [
+      "r_budget_bytes_mealprep",
+      "r_myplate_quicktips",
+      "r_seriouseats_knife"
+    ]
   },
   "resources": [
     {
