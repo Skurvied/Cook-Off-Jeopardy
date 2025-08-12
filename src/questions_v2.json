@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "title": "Cook-Smart Jeopardy - Test Those Cooking Skills!",
+    "audience": "College students learning basic cooking and health communication concepts",
+    "version": "2.1.0"
+  },
+  "categories": [
+    {
+      "id": "cat_susceptibility",
+      "title": "Perceived Susceptibility",
+      "clues": [
+        {
+          "id": "sus_100",
+          "points": 100,
+          "type": "mc",
+          "prompt": "Relying on takeout 6–7 nights a week increases this risk for excess sodium and added sugar intake.",
+          "answer": "What is the risk of diet-related health problems?",
+          "options": [
+            "Risk of saving too much money",
+            "Risk of diet-related health problems",
+            "Risk of becoming a chef overnight",
+            "Risk of perfect nutrition"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Susceptibility",
+          "rationale": "Frames likelihood of near-term nutrition issues from frequent takeout.",
+          "resourceIds": ["r_myplate_quicktips"]
+        },
+        {
+          "id": "sus_200",
+          "points": 200,
+          "type": "mc",
+          "prompt": "Students who never cook are MORE likely to face which of these in the next year?",
+          "answer": "What is spending more on food and consuming fewer whole foods?",
+          "options": [
+            "Lower food costs and more vegetables",
+            "Spending more on food and consuming fewer whole foods",
+            "No change whatsoever",
+            "Instant chef-level skills"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Susceptibility",
+          "rationale": "Highlights likely financial and dietary impacts.",
+          "resourceIds": ["r_budget_bytes_mealprep"]
+        },
+        {
+          "id": "sus_300",
+          "points": 300,
+          "type": "mc",
+          "prompt": "Skipping basic knife skills raises the chance of this common kitchen incident.",
+          "answer": "What is a cutting injury?",
+          "options": [
+            "Perfect julienne cuts",
+            "A cutting injury",
+            "Faster food prep",
+            "Professional certification"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Susceptibility",
+          "rationale": "Links lack of skill to near-term harm.",
+          "resourceIds": ["r_seriouseats_knife"]
+        },
+        {
+          "id": "sus_400",
+          "points": 400,
+          "type": "mc",
+          "prompt": "You reheat leftovers improperly. Which risk increases most?",
+          "answer": "What is foodborne illness?",
+          "options": [
+            "Perfect flavor every time",
+            "Foodborne illness",
+            "Instant muscle gain",
+            "Lower grocery bills"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Susceptibility",
+          "rationale": "Improper reheating elevates microbial risk.",
+          "resourceIds": ["r_usda_leftovers"]
+        },
+        {
+          "id": "sus_500",
+          "points": 500,
+          "type": "mc",
+          "prompt": "If ultra-processed foods dominate your diet for years, which long-term health issue becomes more likely?",
+          "answer": "What is increased risk of obesity, hypertension, or type 2 diabetes?",
+          "options": [
+            "Guaranteed longevity boost",
+            "Increased risk of obesity, hypertension, or type 2 diabetes",
+            "Enhanced athletic performance",
+            "Perfect digestion forever"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Susceptibility",
+          "rationale": "Connects current habits to future disease risk.",
+          "resourceIds": ["r_cdc_nutrition"]
+        }
+      ]
+    },
+    {
+      "id": "cat_severity",
+      "title": "Perceived Severity",
+      "clues": [
+        {
+          "id": "sev_100",
+          "points": 100,
+          "type": "mc",
+          "prompt": "Ordering delivery for most meals can cause this monthly budget problem.",
+          "answer": "What is overspending on food?",
+          "options": [
+            "Extra money for spring break",
+            "Overspending on food",
+            "Automatic savings increase",
+            "Free meal upgrades"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Severity",
+          "rationale": "Emphasizes financial consequence.",
+          "resourceIds": ["r_budget_bytes_mealprep"]
+        },
+        {
+          "id": "sev_200",
+          "points": 200,
+          "type": "mc",
+          "prompt": "Undercooking chicken can result in which serious outcome?",
+          "answer": "What is a Salmonella infection?",
+          "options": ["Caramelization", "Salmonella infection", "Better texture", "Longer shelf life"],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Severity",
+          "rationale": "Ties improper technique to severe illness.",
+          "resourceIds": ["r_cdc_food_safety"]
+        },
+        {
+          "id": "sev_300",
+          "points": 300,
+          "type": "mc",
+          "prompt": "Consistently low fruit and vegetable intake can seriously reduce this over time.",
+          "answer": "What is overall diet quality and micronutrient adequacy?",
+          "options": [
+            "Your student loan debt",
+            "Overall diet quality and micronutrient adequacy",
+            "Your social media followers",
+            "Your GPA automatically"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Severity",
+          "rationale": "Severity focuses on magnitude of harm.",
+          "resourceIds": ["r_myplate_quicktips"]
+        },
+        {
+          "id": "sev_400",
+          "points": 400,
+          "type": "mc",
+          "prompt": "Refrigerating rice improperly can lead to a severe outcome from this toxin-producing bacteria.",
+          "answer": "What is Bacillus cereus food poisoning?",
+          "options": [
+            "Bifidobacterium benefits",
+            "Bacillus cereus food poisoning",
+            "Vitamin C loss only",
+            "No meaningful risk"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Severity",
+          "rationale": "Highlights why cooling and reheating matter.",
+          "resourceIds": ["r_usda_leftovers"]
+        },
+        {
+          "id": "sev_500",
+          "points": 500,
+          "type": "mc",
+          "prompt": "What serious academic impact can follow repeated foodborne illness episodes during a semester?",
+          "answer": "What is missing classes or reduced academic performance?",
+          "options": [
+            "Better study habits magically",
+            "Missing classes or reduced academic performance",
+            "Higher test scores automatically",
+            "Extra credit opportunities"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Severity",
+          "rationale": "Links health outcomes to academic consequences.",
+          "resourceIds": ["r_cdc_food_safety"]
+        }
+      ]
+    },
+    {
+      "id": "cat_benefits",
+      "title": "Perceived Benefits",
+      "clues": [
+        {
+          "id": "ben_100",
+          "points": 100,
+          "type": "mc",
+          "prompt": "Learning to cook two basic meals each week reliably leads to these two outcomes.",
+          "answer": "What are saving money and eating healthier?",
+          "options": [
+            "Gaining weight and spending more",
+            "Saving money and eating healthier",
+            "Losing friends and time",
+            "Creating more stress and mess"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Benefits",
+          "rationale": "Simple habits, visible gains.",
+          "resourceIds": ["r_budget_bytes_mealprep", "r_myplate_quicktips"]
+        },
+        {
+          "id": "ben_200",
+          "points": 200,
+          "type": "mc",
+          "prompt": "Batch-cooking on Sunday most directly supports which benefit?",
+          "answer": "What is reduced weekday stress and faster meals?",
+          "options": [
+            "More dishes to wash only",
+            "Reduced weekday stress and faster meals",
+            "Guaranteed gourmet results",
+            "Higher delivery fees"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Benefits",
+          "rationale": "Benefit framing for meal prep.",
+          "resourceIds": ["r_budget_bytes_mealprep"]
+        },
+        {
+          "id": "ben_300",
+          "points": 300,
+          "type": "mc",
+          "prompt": "Cooking at home lets you control this key nutrition lever, improving health outcomes.",
+          "answer": "What is ingredient quality and portion size?",
+          "options": [
+            "Restaurant profit margins",
+            "Ingredient quality and portion size",
+            "Your roommate's eating habits",
+            "Delivery driver schedules"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Benefits",
+          "rationale": "Control is a primary benefit.",
+          "resourceIds": ["r_myplate_quicktips"]
+        },
+        {
+          "id": "ben_400",
+          "points": 400,
+          "type": "mc",
+          "prompt": "Learning proper knife skills yields which long-term benefits?",
+          "answer": "What are faster prep and fewer injuries?",
+          "options": [
+            "Slower prep, more injuries",
+            "Faster prep and fewer injuries",
+            "No difference at all",
+            "Only prettier photos"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Benefits",
+          "rationale": "Shows tangible efficiency and safety gains.",
+          "resourceIds": ["r_seriouseats_knife"]
+        },
+        {
+          "id": "ben_500",
+          "points": 500,
+          "type": "mc",
+          "prompt": "What's one social benefit of being able to cook a balanced meal for friends?",
+          "answer": "What is building community or hosting affordably?",
+          "options": [
+            "Making enemies faster",
+            "Building community or hosting affordably",
+            "Guaranteed romantic success",
+            "Avoiding all social interaction"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Benefits",
+          "rationale": "Benefits extend beyond health.",
+          "resourceIds": ["r_myplate_quicktips"]
+        }
+      ]
+    },
+    {
+      "id": "cat_barriers",
+      "title": "Perceived Barriers",
+      "clues": [
+        {
+          "id": "bar_100",
+          "points": 100,
+          "type": "mc",
+          "prompt": "A common barrier: 'Cooking takes too long.' Which tactic reduces this barrier first?",
+          "answer": "What is choosing 20-minute recipes and prepping once a week?",
+          "options": [
+            "Starting 3-hour recipes",
+            "Choosing 20-minute recipes and prepping once a week",
+            "Buying more gadgets first",
+            "Skipping grocery lists"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Barriers",
+          "rationale": "Time-saving and planning lower barriers.",
+          "resourceIds": ["r_budget_bytes_mealprep"]
+        },
+        {
+          "id": "bar_200",
+          "points": 200,
+          "type": "mc",
+          "prompt": "Best way to overcome the barrier: 'I don't know how to cook.'",
+          "answer": "What is follow a 3-recipe starter plan with short video tutorials?",
+          "options": [
+            "Wing it completely every time",
+            "Follow a 3-recipe starter plan with short video tutorials",
+            "Only eat cereal forever",
+            "Wait for cooking skills to appear magically"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Barriers",
+          "rationale": "Scaffold early wins.",
+          "resourceIds": ["r_seriouseats_knife", "r_jny_basic_chili"]
+        },
+        {
+          "id": "bar_300",
+          "points": 300,
+          "type": "mc",
+          "prompt": "Your kitchen is small. Which strategy helps most?",
+          "answer": "What is one-pan sheet meals and a basic knife + board?",
+          "options": [
+            "Collect bulky appliances",
+            "Avoid cooking entirely",
+            "One-pan sheet meals and a basic knife + board",
+            "Cook five dishes at once"
+          ],
+          "correctOptionIndex": 2,
+          "construct": "Perceived Barriers",
+          "rationale": "Minimize space and cleanup.",
+          "resourceIds": ["r_budget_bytes_mealprep"]
+        },
+        {
+          "id": "bar_400",
+          "points": 400,
+          "type": "mc",
+          "prompt": "Best way to lower cost barriers for protein sources?",
+          "answer": "What is using beans, eggs, canned tuna, or bulk chicken on sale?",
+          "options": [
+            "Only buy the most expensive cuts",
+            "Using beans, eggs, canned tuna, or bulk chicken on sale",
+            "Skip protein entirely",
+            "Order protein from fancy restaurants"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Barriers",
+          "rationale": "Substitutions and sales reduce cost.",
+          "resourceIds": ["r_myplate_quicktips"]
+        },
+        {
+          "id": "bar_500",
+          "points": 500,
+          "type": "mc",
+          "prompt": "You fear making mistakes. What process builds confidence with low risk?",
+          "answer": "What is mise en place plus a simple recipe template practice?",
+          "options": [
+            "Start with the hardest recipes possible",
+            "Mise en place plus a simple recipe template practice",
+            "Cook without any plan or ingredients",
+            "Only cook when you're already stressed"
+          ],
+          "correctOptionIndex": 1,
+          "construct": "Perceived Barriers",
+          "rationale": "Structure reduces errors and stress.",
+          "resourceIds": ["r_seriouseats_knife"]
+        }
+      ]
+    },
+    {
+      "id": "cat_skills",
+      "title": "Cooking Skills 101",
+      "clues": [
+        {
+          "id": "skill_100",
+          "points": 100,
+          "type": "mc",
+          "prompt": "This moist-heat method cooks food in vigorously bubbling water at about 212°F.",
+          "answer": "What is boiling?",
+          "options": [
+            "Grilling",
+            "Boiling",
+            "Roasting",
+            "Sautéing"
+          ],
+          "correctOptionIndex": 1,
+          "rationale": "Terminology baseline.",
+          "resourceIds": ["r_myplate_quicktips"]
+        },
+        {
+          "id": "skill_200",
+          "points": 200,
+          "type": "mc",
+          "prompt": "Safe fridge storage for cooked leftovers is typically:",
+          "answer": "What is 3–4 days?",
+          "options": ["1 day", "2 days", "3–4 days", "2 weeks"],
+          "correctOptionIndex": 2,
+          "rationale": "Reinforces core food-safety timelines.",
+          "resourceIds": ["r_usda_leftovers"]
+        },
+        {
+          "id": "skill_300",
+          "points": 300,
+          "type": "mc",
+          "prompt": "What two tools do you need to safely prep raw chicken?",
+          "answer": "What are a sharp chef's knife and a dedicated cutting board?",
+          "options": [
+            "Spoon and fork only",
+            "Sharp chef's knife and a dedicated cutting board",
+            "Hands and good luck",
+            "Butter knife and paper plate"
+          ],
+          "correctOptionIndex": 1,
+          "rationale": "Tool fundamentals for safety.",
+          "resourceIds": ["r_cdc_food_safety"]
+        },
+        {
+          "id": "skill_400",
+          "points": 400,
+          "type": "mc",
+          "prompt": "The best practice for knife control is:",
+          "answer": "What is the claw grip with a stable cutting board?",
+          "options": [
+            "Palm flat on blade",
+            "Claw grip with a stable cutting board",
+            "Chop as fast as possible",
+            "Cut in hand"
+          ],
+          "correctOptionIndex": 1,
+          "rationale": "Technique lowers injury risk.",
+          "resourceIds": ["r_seriouseats_knife"]
+        },
+        {
+          "id": "skill_500",
+          "points": 500,
+          "type": "mc",
+          "prompt": "Stovetop chili template: what are the four basic stages in order?",
+          "answer": "What are sauté aromatics, brown protein, add liquids + spices, simmer to thicken?",
+          "options": [
+            "Boil everything together immediately",
+            "Sauté aromatics, brown protein, add liquids + spices, simmer to thicken",
+            "Add spices first, then hope for the best",
+            "Microwave all ingredients at once"
+          ],
+          "correctOptionIndex": 1,
+          "rationale": "Teaches a reusable recipe pattern.",
+          "resourceIds": ["r_jny_basic_chili"]
+        }
+      ]
+    }
+  ],
+  "finalJeopardy": {
+    "prompt": "Pitch a 1-week plan that increases home-cooked dinners from 0 to 3 using one barrier fix, one cue to action, and one confidence booster.",
+    "answer": "What is meal-prep Sunday with a grocery list cue, 20-minute recipes, and a knife-skill micro-practice?",
+    "construct": "Mixed",
+    "rationale": "Integrates barriers, cues, and self-efficacy into a concrete plan.",
+    "resourceIds": ["r_budget_bytes_mealprep", "r_myplate_quicktips", "r_seriouseats_knife"]
+  },
+  "resources": [
+    {
+      "id": "r_myplate_quicktips",
+      "title": "MyPlate: Quick Tips for Healthy Eating",
+      "url": "https://www.myplate.gov/eat-healthy/healthy-eating-budget",
+      "note": "Simple swaps, budget strategies, produce basics."
+    },
+    {
+      "id": "r_cdc_food_safety",
+      "title": "CDC: Food Safety at Home",
+      "url": "https://www.cdc.gov/foodsafety/index.html",
+      "note": "Cross-contamination, cooking temps, cleaning."
+    },
+    {
+      "id": "r_usda_leftovers",
+      "title": "USDA: Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety",
+      "note": "Storage windows, reheating guidance."
+    },
+    {
+      "id": "r_budget_bytes_mealprep",
+      "title": "Budget Bytes: Meal Prep Basics",
+      "url": "https://www.budgetbytes.com/category/extra-bytes/budget-friendly-meal-prep/",
+      "note": "Affordable, time-saving prep routines."
+    },
+    {
+      "id": "r_seriouseats_knife",
+      "title": "Penn State Extension: Use Knives Safely",
+      "url": "https://extension.psu.edu/use-knives-safely",
+      "note": "Knife safety tips, claw grip, and proper cutting techniques."
+    },
+    {
+      "id": "r_jny_basic_chili",
+      "title": "Oklahoma State Extension: Everyday Chili Recipe",
+      "url": "https://extension.okstate.edu/programs/oklahoma-gardening/recipes/everyday-chili.html",
+      "note": "Simple university-tested chili recipe with step-by-step instructions."
+    },
+    {
+      "id": "r_cdc_nutrition",
+      "title": "CDC: Healthy Eating Tips",
+      "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+      "note": "Evidence-based tips for fiber, nutrients, and healthy eating patterns."
+    }
+  ]
+}
