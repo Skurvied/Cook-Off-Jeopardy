@@ -85,7 +85,7 @@
           "answer": "What is increased risk of obesity, hypertension, or type 2 diabetes?",
           "options": [
             "Guaranteed longevity boost",
-            "Increased risk of obesity, hypertension, or type 2 diabetes",
+            "Increased risk of hypertension, or type 2 diabetes",
             "Enhanced athletic performance",
             "Perfect digestion forever"
           ],
@@ -337,11 +337,11 @@
           "id": "bar_400",
           "points": 400,
           "type": "mc",
-          "prompt": "Best way to lower cost barriers for protein sources?",
-          "answer": "What is using beans, eggs, canned tuna, or bulk chicken on sale?",
+          "prompt": "A good way to lower cost barriers for protein sources?",
+          "answer": "What is using bulk purchased products or on sale products?",
           "options": [
             "Only buy the most expensive cuts",
-            "Using beans, eggs, canned tuna, or bulk chicken on sale",
+            "Using bulk purchased products or on sale products",
             "Skip protein entirely",
             "Order protein from fancy restaurants"
           ],
@@ -355,10 +355,10 @@
           "points": 500,
           "type": "mc",
           "prompt": "You fear making mistakes. What process builds confidence with low risk?",
-          "answer": "What is mise en place plus a simple recipe template practice?",
+          "answer": "What is mise en place plus a simple recipe to practice?",
           "options": [
             "Start with the hardest recipes possible",
-            "Mise en place plus a simple recipe template practice",
+            "Mise en place plus a simple recipe to practice",
             "Cook without any plan or ingredients",
             "Only cook when you're already stressed"
           ],
@@ -478,9 +478,9 @@
     },
     {
       "id": "r_budget_bytes_mealprep",
-      "title": "Budget Bytes: Meal Prep Basics",
-      "url": "https://www.budgetbytes.com/category/extra-bytes/budget-friendly-meal-prep/",
-      "note": "Affordable, time-saving prep routines."
+      "title": "MyPlate: Meal Prepping Tips",
+      "url": "https://www.myplate.gov/tip-sheet/meal-planning",
+      "note": "Affordable, time-saving tips for meal prepping"
     },
     {
       "id": "r_seriouseats_knife",

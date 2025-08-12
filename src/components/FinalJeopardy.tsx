@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Modal, Button, Input, Typography, Space, InputNumber, Tag } from 'antd';
-import type { FinalJeopardy as FinalJeopardyType } from '../types';
+import { Modal, Button, Input, Typography, Space, InputNumber, Tag, Card } from 'antd';
+import { BookOutlined, LinkOutlined, BulbOutlined } from '@ant-design/icons';
+import type { FinalJeopardy as FinalJeopardyType, ResourceLink } from '../types';
 
 const { Title, Paragraph, Text } = Typography;
 const { TextArea } = Input;
@@ -11,6 +12,7 @@ interface FinalJeopardyProps {
   currentScore: number;
   onClose: () => void;
   onWager: (wager: number, correct: boolean) => void;
+  resources?: ResourceLink[];
 }
 
 const FinalJeopardy: React.FC<FinalJeopardyProps> = ({ 
@@ -18,7 +20,8 @@ const FinalJeopardy: React.FC<FinalJeopardyProps> = ({
   visible, 
   currentScore,
   onClose, 
-  onWager 
+  onWager,
+  resources = [] 
 }) => {
   const [wager, setWager] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
@@ -142,10 +145,91 @@ const FinalJeopardy: React.FC<FinalJeopardyProps> = ({
             <Paragraph strong>{finalJeopardy.answer}</Paragraph>
             
             {finalJeopardy.rationale && (
-              <>
-                <Title level={5}>Explanation:</Title>
-                <Paragraph>{finalJeopardy.rationale}</Paragraph>
-              </>
+              <Card 
+                size="small"
+                style={{ 
+                  background: 'rgba(250, 173, 20, 0.08)',
+                  border: '1px solid rgba(250, 173, 20, 0.3)',
+                  marginTop: 16
+                }}
+                title={
+                  <Space>
+                    <BulbOutlined style={{ color: '#faad14' }} />
+                    <span style={{ color: '#ffffff' }}>Learning Point</span>
+                  </Space>
+                }
+              >
+                <div style={{ 
+                  padding: '8px',
+                  color: 'rgba(255, 255, 255, 0.85)',
+                  fontSize: '15px',
+                  lineHeight: '1.6'
+                }}>
+                  {finalJeopardy.rationale}
+                </div>
+              </Card>
+            )}
+            
+            {finalJeopardy.resourceIds && finalJeopardy.resourceIds.length > 0 && (
+              <Card 
+                size="small"
+                style={{ 
+                  background: 'rgba(64, 150, 255, 0.08)',
+                  border: '1px solid rgba(64, 150, 255, 0.3)',
+                  marginTop: 16
+                }}
+                title={
+                  <Space>
+                    <BookOutlined style={{ color: '#4096ff' }} />
+                    <span style={{ color: '#ffffff' }}>Learn More</span>
+                  </Space>
+                }
+              >
+                <Space direction="vertical" style={{ width: '100%' }} size="small">
+                  {finalJeopardy.resourceIds.map(resourceId => {
+                    const resource = resources.find(r => r.id === resourceId);
+                    if (!resource) return null;
+                    return (
+                      <a 
+                        key={resource.id}
+                        href={resource.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        style={{ 
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          padding: '8px 12px',
+                          background: 'rgba(255, 255, 255, 0.05)',
+                          borderRadius: '6px',
+                          color: '#4096ff',
+                          textDecoration: 'none',
+                          transition: 'all 0.3s',
+                          border: '1px solid transparent'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = 'rgba(64, 150, 255, 0.15)';
+                          e.currentTarget.style.borderColor = 'rgba(64, 150, 255, 0.5)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                          e.currentTarget.style.borderColor = 'transparent';
+                        }}
+                      >
+                        <LinkOutlined />
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontWeight: 500 }}>{resource.title}</div>
+                          {resource.note && (
+                            <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.65)', marginTop: '2px' }}>
+                              {resource.note}
+                            </div>
+                          )}
+                        </div>
+                      </a>
+                    );
+                  })}
+                </Space>
+              </Card>
             )}
             
             <div style={{ textAlign: 'center', marginTop: 24 }}>

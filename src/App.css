@@ -432,6 +432,23 @@
   padding: 32px;
 }
 
+/* Custom card styling for modal cards */
+.clue-modal .ant-card,
+.final-jeopardy-modal .ant-card {
+  background-color: transparent !important;
+}
+
+.clue-modal .ant-card-head,
+.final-jeopardy-modal .ant-card-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+}
+
+.clue-modal .ant-card-body,
+.final-jeopardy-modal .ant-card-body {
+  padding: 0;
+}
+
 .clue-prompt {
   padding: 28px;
   background: rgba(22, 119, 255, 0.08);
@@ -712,6 +729,31 @@
   padding: 4px 12px;
   border-radius: 6px;
   font-weight: 600;
+}
+
+/* Enhanced tag styling */
+.ant-tag-purple {
+  background: rgba(115, 38, 211, 0.15);
+  border: 1px solid rgba(115, 38, 211, 0.3);
+  color: #b37feb;
+}
+
+.ant-tag-success {
+  background: rgba(82, 196, 26, 0.15);
+  border: 1px solid rgba(82, 196, 26, 0.3);
+  color: #73d13d;
+}
+
+.ant-tag-error {
+  background: rgba(255, 77, 79, 0.15);
+  border: 1px solid rgba(255, 77, 79, 0.3);
+  color: #ff7875;
+}
+
+.ant-tag-gold {
+  background: rgba(250, 173, 20, 0.15);
+  border: 1px solid rgba(250, 173, 20, 0.3);
+  color: #ffc53d;
 }
 
 /* Responsive Design */

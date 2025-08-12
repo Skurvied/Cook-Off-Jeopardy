@@ -170,6 +170,7 @@ function App() {
           visible={showClueModal}
           onClose={handleClueModalClose}
           onAnswer={handleAnswer}
+          resources={gameState.resources}
         />
 
         <FinalJeopardy
@@ -178,6 +179,7 @@ function App() {
           currentScore={score}
           onClose={handleFinalClose}
           onWager={handleFinalWager}
+          resources={gameState.resources}
         />
 
         <Instructions

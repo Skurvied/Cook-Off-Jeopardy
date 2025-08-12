@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, Button, Input, Radio, Space, Typography, Badge, Tag, Progress, message } from 'antd';
-import { CheckCircleOutlined, CloseCircleOutlined, ThunderboltOutlined, BulbOutlined } from '@ant-design/icons';
-import type { Clue } from '../types';
+import { Modal, Button, Input, Radio, Space, Typography, Badge, Tag, Progress, message, Card } from 'antd';
+import { CheckCircleOutlined, CloseCircleOutlined, ThunderboltOutlined, BulbOutlined, LinkOutlined, BookOutlined } from '@ant-design/icons';
+import type { Clue, ResourceLink } from '../types';
 
 const { Title, Paragraph } = Typography;
 
@@ -10,13 +10,15 @@ interface ClueModalProps {
   visible: boolean;
   onClose: () => void;
   onAnswer: (correct: boolean, points: number) => void;
+  resources?: ResourceLink[];
 }
 
 const ClueModal: React.FC<ClueModalProps> = ({ 
   clue, 
   visible, 
   onClose, 
-  onAnswer 
+  onAnswer,
+  resources = [] 
 }) => {
   const [userAnswer, setUserAnswer] = useState('');
   const [showAnswer, setShowAnswer] = useState(false);
@@ -207,31 +209,91 @@ const ClueModal: React.FC<ClueModalProps> = ({
               </div>
               
               {clue.rationale && (
-                <div style={{ 
-                  background: 'rgba(22, 119, 255, 0.08)',
-                  padding: '16px',
-                  borderRadius: '8px',
-                  borderLeft: '3px solid #1890ff'
-                }}>
-                  <Title level={5}>
-                    <BulbOutlined /> Learning Point:
-                  </Title>
-                  <Paragraph style={{ marginBottom: 0 }}>
+                <Card 
+                  size="small"
+                  style={{ 
+                    background: 'rgba(250, 173, 20, 0.08)',
+                    border: '1px solid rgba(250, 173, 20, 0.3)'
+                  }}
+                  title={
+                    <Space>
+                      <BulbOutlined style={{ color: '#faad14' }} />
+                      <span style={{ color: '#ffffff' }}>Learning Point</span>
+                    </Space>
+                  }
+                >
+                  <div style={{ 
+                    padding: '8px',
+                    color: 'rgba(255, 255, 255, 0.85)',
+                    fontSize: '15px',
+                    lineHeight: '1.6'
+                  }}>
                     {clue.rationale}
-                  </Paragraph>
-                </div>
+                  </div>
+                </Card>
               )}
+
               
-              <Space wrap>
-                {clue.construct && (
-                  <Tag color="purple" style={{ padding: '4px 12px', fontSize: '14px' }}>
-                    {clue.construct}
-                  </Tag>
-                )}
-                <Tag color={isCorrect ? 'success' : 'error'} style={{ padding: '4px 12px', fontSize: '14px' }}>
-                  {isCorrect ? `+$${clue.isDailyDouble ? clue.points * 2 : clue.points}` : `-$${clue.isDailyDouble ? clue.points * 2 : clue.points}`}
-                </Tag>
-              </Space>
+              {clue.resourceIds && clue.resourceIds.length > 0 && (
+                <Card 
+                  size="small"
+                  style={{ 
+                    background: 'rgba(64, 150, 255, 0.08)',
+                    border: '1px solid rgba(64, 150, 255, 0.3)'
+                  }}
+                  title={
+                    <Space>
+                      <BookOutlined style={{ color: '#4096ff' }} />
+                      <span style={{ color: '#ffffff' }}>Learn More</span>
+                    </Space>
+                  }
+                >
+                  <Space direction="vertical" style={{ width: '100%' }} size="small">
+                    {clue.resourceIds.map(resourceId => {
+                      const resource = resources.find(r => r.id === resourceId);
+                      if (!resource) return null;
+                      return (
+                        <a 
+                          key={resource.id}
+                          href={resource.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          style={{ 
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '8px 12px',
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            borderRadius: '6px',
+                            color: '#4096ff',
+                            textDecoration: 'none',
+                            transition: 'all 0.3s',
+                            border: '1px solid transparent'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.background = 'rgba(64, 150, 255, 0.15)';
+                            e.currentTarget.style.borderColor = 'rgba(64, 150, 255, 0.5)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+                            e.currentTarget.style.borderColor = 'transparent';
+                          }}
+                        >
+                          <LinkOutlined />
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontWeight: 500 }}>{resource.title}</div>
+                            {resource.note && (
+                              <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.65)', marginTop: '2px' }}>
+                                {resource.note}
+                              </div>
+                            )}
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </Space>
+                </Card>
+              )}
               
               <Button 
                 type="primary" 
